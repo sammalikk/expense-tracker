@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Expense Tracker</title>
+</head>
+<h1>Expense Tracker App</h1>
+<body>
+ <div id="wrapper">
+  <h2 id="heading">Add new Expense</h2>
+  <input type="text" id="name" placeholder="Name" class="all">
+  <input type="number" id="amount" placeholder="Amount" class="all">
+  <input type="text" id="description" placeholder="Description" class="all">
+  <input type="text" id="category" placeholder="Category" class="all">
+  <select class="all" id="ecat">
+    <option>--- category---</option>
+    <option>Tranport</option>
+    <option>food</option>
+    <option>education</option>
+    <option>other</option>
+  </select><br>
+
+  <button id="add-btn" onclick="fun()">Add Expense</button>
+ 
+  </div>
+   <h1>My Expense list</h1>
+
+      <div id="expensewrapper">
+         <table id="expense-table"></table>
+        
+      </div>
+
+
+      <div id="totalwapper"></div>
+  <script>
+    let Expenselist = [];
+    let editIndex = null;
+
+    function fun() {
+      let n = document.getElementById('name').value;
+      let a = document.getElementById('amount').value;
+      let d = document.getElementById('description').value;
+      let c = document.getElementById('category').value;
+
+      if (editIndex === null) {
+        let obj = {
+          id: Expenselist.length + 1,
+          name: n,
+          amount: a,
+          description: d,
+          category: c
+        };
+        Expenselist.push(obj);
+      } else {
+        Expenselist[editIndex].name = n;
+        Expenselist[editIndex].amount = a;
+        Expenselist[editIndex].description = d;
+        Expenselist[editIndex].category = c;
+        editIndex = null;
+        document.getElementById('add-btn').innerText = 'Add Expense';
+      }
+
+      showdata();
+      clearInputs();
+    }
+
+    function showdata() {
+      let temp = "";
+      temp += `<tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Amount</th>
+        <th>Description</th>
+        <th>Category</th>
+        <th>Actions</th>
+      </tr>`;
+      Expenselist.forEach((e, index) => {
+        temp += `<tr>
+          <td>${e.id}</td>
+          <td>${e.name}</td>
+          <td>${e.amount}</td>
+          <td>${e.description}</td>
+          <td>${e.category}</td>
+          <td>
+            <button onclick="editExpense(${index})">Edit</button>
+            <button onclick="deleteExpense(${index})">Delete</button>
+          </td>
+        </tr>`;
+      });
+      document.getElementById("expense-table").innerHTML = temp;
+    }
+
+    function deleteExpense(index) {
+      Expenselist.splice(index, 1);
+      showdata();
+    }
+
+    function editExpense(index) {
+      let expense = Expenselist[index];
+      document.getElementById('name').value = expense.name;
+      document.getElementById('amount').value = expense.amount;
+      document.getElementById('description').value = expense.description;
+      document.getElementById('category').value = expense.category;
+      editIndex = index;
+      document.getElementById('add-btn').innerText = 'Update';
+    }
+
+    function clearInputs() {
+      document.getElementById('name').value = '';
+      document.getElementById('amount').value = '';
+      document.getElementById('description').value = '';
+      document.getElementById('category').value = '';
+    }
+  </script>
+</body>
+</html>
+
+ <style type="text/css">
+  <!-- * -->
+  {
+    margin: 0;
+    padding: 0;
+  }
+
+    .all
+  {
+    width: 100%;
+    margin-top: 20px;
+    height: 35px;
+    text-indent: 20px;
+  }
+
+      #wrapper
+  {
+        width: 50%;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 20px;
+        /*background-color: whitesmoke;*/
+        margin-top: 50px;
+      }
+      h1
+      {
+        text-align: center;
+        margin-right: auto;
+        margin-left: auto;
+        margin-top: 40px;
+        background-color: #12wde2;
+        color:tomato;
+        font-size: 50px;
+
+      }
+      body
+      {
+        background-image: url(exe.jpg);
+        
+      }
+       h2
+      {
+        text-align: center;
+        margin-right: auto;
+        margin-left: auto;
+       
+        background-color:#12wde2;
+        color: orange;
+      }
+      #add-btn
+       { 
+        width: 100%;
+       background-color: black;
+        color: white;
+    padding: 10px;
+    margin-top: 10px;
+      }
+
+       #totalwapper
+  {
+    text-align: right;
+    padding: 30px;
+    font-size: 30px;
+  }
+ table
+  {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: whitesmoke;
+    color: green;
+
+  }
+  table, td,th
+  {
+    border: 1px solid black;
+     background-color: whitesmoke;
+    color: green;
+
+  }
+
+  td,th
+  {
+    padding: 10px;
+    text-align: center;text-transform: capitalize;
+     background-color: whitesmoke;
+    color: green;
+  }
+
+</style>
+
+
